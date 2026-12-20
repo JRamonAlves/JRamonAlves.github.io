@@ -13,10 +13,9 @@ npm run preview   # serve o build em http://localhost:4173
 
 ## Onde editar
 
-- `src/content.ts`: todo o texto, nas duas línguas. Os fatos vêm do README do perfil no GitHub e do dossiê do repositório `curriculos`; não acrescente números sem fonte.
-- `src/components/`: uma seção por arquivo.
-- `src/index.css`: cores (variáveis em `:root`, com modo escuro), a grade da abertura e o botão principal.
-- `public/img/`: capturas do Mimo Secreto.
+- `src/content.ts`: todo o texto, em inglês e português. Ele espelha o README do perfil no GitHub; atualize o README primeiro e depois este arquivo.
+- `src/App.tsx`: a página inteira (cabeçalho, sobre mim, projetos, tecnologias e rodapé).
+- `src/index.css`: cores, com modo escuro em `prefers-color-scheme`.
 
 ## Publicação
 
