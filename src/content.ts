@@ -249,7 +249,7 @@ const en: Content = {
         status: "Live",
         text: "Private Secret Santa exchanges for groups, used by real users.",
         stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
-        alt: "Mimo Secreto invitation page in English, dark theme",
+        alt: "Mimo Secreto home page: Shuffle names. Keep the surprise.",
         links: [{ label: "Visit the website", href: links.mimo }],
       },
       goanime: {
@@ -491,7 +491,7 @@ const pt: Content = {
         status: "No ar",
         text: "Amigos secretos privados para grupos, usado por usuários reais.",
         stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
-        alt: "Página de um amigo secreto já sorteado no Mimo Secreto, tema escuro",
+        alt: "Página inicial do Mimo Secreto: Embaralhe os nomes. Guarde a surpresa.",
         links: [{ label: "Visitar o site", href: links.mimo }],
       },
       goanime: {

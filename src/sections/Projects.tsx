@@ -57,7 +57,7 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
             src={lang === "pt" ? mimoPt : mimoEn}
             alt={mimo.alt}
             width={1280}
-            height={lang === "pt" ? 860 : 800}
+            height={800}
             className="fade-in block h-auto w-full"
             loading="eager"
           />
