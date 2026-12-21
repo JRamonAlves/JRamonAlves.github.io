@@ -1,10 +1,12 @@
-// Every claim on the site comes from the public parts of the career dossier
-// (curriculos/profile/profile.md) and the GitHub profile README.
+// The site's words follow the GitHub profile README (github.com/JRamonAlves/JRamonAlves):
+// its "About me" text, its three projects and its closing line. Resume entries, technologies
+// and certificates come from the public parts of the career dossier (curriculos/profile/profile.md).
 // Keep the two languages in step: the type below makes a missing field a build error.
 
 export type Lang = "en" | "pt";
 export type TabId = "about" | "resume" | "projects" | "contact";
-export type ProjectGroup = "personal" | "research" | "university";
+export type ProjectGroup = "research" | "university" | "personal";
+export type FeaturedId = "mimo" | "goanime" | "rhs";
 
 export const links = {
   email: "joseramonalves@gmail.com",
@@ -34,14 +36,23 @@ export type Project = {
   status: string;
   text: string;
   stack: string;
+};
+
+export type Featured = {
+  name: string;
+  status: string;
+  text: string;
+  stack: string;
+  alt: string;
   links: Link[];
 };
 
 type Content = {
-  langName: string;
   switchTo: string;
   role: string;
   location: string;
+  skip: string;
+  sectionsLabel: string;
   sidebar: {
     showContacts: string;
     hideContacts: string;
@@ -61,10 +72,6 @@ type Content = {
     featuredAction: string;
     nowTitle: string;
     now: { name: string; where: string; text: string }[];
-    flowTitle: string;
-    flowIntro: string;
-    flow: { step: string; text: string }[];
-    flowEvidence: string;
   };
   resume: {
     title: string;
@@ -80,29 +87,10 @@ type Content = {
   };
   projects: {
     title: string;
-    mimo: {
-      status: string;
-      text: string;
-      facts: string[];
-      alt: string;
-      action: string;
-    };
-    goanime: {
-      status: string;
-      text: string;
-      facts: string[];
-      alt: string;
-      action: string;
-    };
-    research: {
-      title: string;
-      text: string;
-      figure: string;
-      figureLabel: string;
-      facts: { value: string; label: string }[];
-      note: string;
-    };
-    indexTitle: string;
+    intro: string;
+    featured: Record<FeaturedId, Featured>;
+    otherTitle: string;
+    otherIntro: string;
     filters: Record<"all" | ProjectGroup, string>;
     shown: (n: number) => string;
     list: Project[];
@@ -123,10 +111,11 @@ type Content = {
 };
 
 const en: Content = {
-  langName: "English",
   switchTo: "Ler em português",
   role: "Full-stack developer",
   location: "São Paulo, Brazil",
+  skip: "Skip to content",
+  sectionsLabel: "Sections",
   sidebar: {
     showContacts: "Show contacts",
     hideContacts: "Hide contacts",
@@ -137,45 +126,36 @@ const en: Content = {
   },
   tabs: { about: "About", resume: "Resume", projects: "Projects", contact: "Contact" },
   about: {
-    title: "I build software end to end, from the interface to the cloud.",
-    lead: "Full-stack developer and Computer Science student at UFCG, Brazil. I work on R&D projects in the university's partnership with VTEX.",
-    body: "In my own time I run Mimo Secreto, a Secret Santa app used by real users, and a small home server for the services I use every day. I'm learning Rust by building the API that runs on it.",
-    primary: "Send an email",
-    secondary: "See projects",
+    title: "I love building software end to end, from the interface to the API and the cloud it runs on.",
+    lead: "I study Computer Science at Universidade Federal de Campina Grande (UFCG) and contribute to its R&D projects in partnership with VTEX.",
+    body: "Outside of that, I try new tools and ideas in personal projects, mostly around full-stack development, backend services, and developer tools. At home I run a small server for the services I use every day, and I'm learning Rust by building the API that runs on it.",
+    primary: "Say hello",
+    secondary: "See my projects",
     featured: "live, used by real users",
-    featuredAction: "See how it's built",
-    nowTitle: "What I'm working on",
+    featuredAction: "See the project",
+    nowTitle: "What I'm doing",
     now: [
       {
-        name: "AI code-review research",
-        where: "UFCG and VTEX R&D partnership",
-        text: "Sign-in, review APIs and deployment for VSentinel, and an experiment where an AI agent fixes review comments on pull requests.",
-      },
-      {
-        name: "Plantão em Dia",
-        where: "Co-founder, product and technology",
-        text: "A mobile app and API for on-call doctors to track their shifts and what each one should pay. In development.",
+        name: "R&D at UFCG",
+        where: "In partnership with VTEX",
+        text: "Research projects on AI code review and developer tools, from the API to the deployment.",
       },
       {
         name: "Mimo Secreto",
-        where: "Personal product, live",
-        text: "Private Secret Santa exchanges for groups. React and NestJS on Google Cloud, set up with Terraform.",
+        where: "Live",
+        text: "Private Secret Santa exchanges for groups, used by real users.",
       },
       {
-        name: "Home lab",
-        where: "Ubuntu server at home",
-        text: "Docker services behind Caddy and Tailscale, including RHS, my Rust API for sharing text between devices.",
+        name: "GoAnime Web",
+        where: "Open source",
+        text: "A web interface for the GoAnime tool that queues downloads.",
+      },
+      {
+        name: "Home server",
+        where: "Learning Rust",
+        text: "A small server for the services I use every day, and RHS, the Rust API that runs on it.",
       },
     ],
-    flowTitle: "How I work with AI agents",
-    flowIntro: "I use Claude Code and Codex every day. The decisions stay with me.",
-    flow: [
-      { step: "Decide", text: "I choose the product, architecture and requirements." },
-      { step: "Write the issue", text: "Each issue says what to build and how to know it works." },
-      { step: "Agent builds", text: "An agent implements it in a pull request." },
-      { step: "Read and merge", text: "I read the code of every pull request before it merges." },
-    ],
-    flowEvidence: "On Plantão em Dia I wrote all 65 issues and opened all 43 merged pull requests.",
   },
   resume: {
     title: "Resume",
@@ -183,29 +163,29 @@ const en: Content = {
     jobs: [
       {
         role: "Software Engineering R&D scholarship holder",
-        org: "UFCG and VTEX R&D partnership",
+        org: "UFCG, in partnership with VTEX",
         dates: "Nov 2024 – now",
-        summary: "University research project, 20 hours a week, in a team of 10. Professors choose the projects.",
+        summary: "I contribute to the university's R&D projects with VTEX, 20 hours a week. Professors choose the projects. These are the ones I've worked on.",
         parts: [
           {
-            name: "PR auto-fix agent research",
+            name: "AI agent that fixes pull requests",
             dates: "Nov 2026 – now",
-            text: "Tests whether an AI agent can fix a comment left by an automated code-review bot without human supervision. I wrote the Python experiment that compares the agent's change with the real fix merged into the repository: 37 real comments, Cursor CLI, Claude Code and mini-swe-agent, 333 runs per round. VTEX's developer experience team approved continuing the project.",
+            text: "An experiment on whether an AI agent can fix a comment left by an automated code-review bot, checked against the real fix merged into the repository. I wrote the experiment in Python and presented the results to VTEX's developer experience team.",
           },
           {
-            name: "VSentinel, AI code-review evaluation",
+            name: "VSentinel",
             dates: "Mar 2026 – now",
-            text: "Internal platform where people check which deliberately injected bugs each AI review finds. I built GitHub sign-in, session checks, the review endpoints and container deployment with NestJS, Prisma, PostgreSQL and Redis: 82 commits and 20 merged pull requests.",
+            text: "A platform where people check which planted bugs each AI code review finds. I built the GitHub sign-in, the review APIs and the deployment.",
           },
           {
-            name: "AI-guided server-driven UI backend",
+            name: "Backend for AI-generated pages",
             dates: "Nov 2025 – Mar 2026",
-            text: "Technical lead in practice for four people. I proposed the architecture of a NestJS and GraphQL backend that stores versioned page layouts. Research prototype.",
+            text: "A NestJS and GraphQL backend that stores page layouts. I proposed the architecture and led the work of a four-person team.",
           },
           {
             name: "Shoreline Charts prototype",
             dates: "Nov 2024 – Jan 2025",
-            text: "About six chart components with Apache ECharts for a charts prototype in VTEX's Shoreline design system, including the custom legend system I owned. Tested by stakeholders, not shipped.",
+            text: "Chart components with Apache ECharts for VTEX's Shoreline design system, including the legend system. A prototype that didn't ship.",
           },
         ],
       },
@@ -213,25 +193,25 @@ const en: Content = {
         role: "Co-founder, product and technology",
         org: "Plantão em Dia",
         dates: "Oct 2026 – now",
-        summary: "Early-stage startup with a business-side co-founder. API with Bun, Hono, PostgreSQL and an OpenAPI contract of 51 operations; Android and iOS app with Expo and React Native. 633 tests declared in the API and 629 passing in the app. Still in development, not launched.",
+        summary: "A mobile app and API for on-call doctors to track their shifts and pay, built with a business-side co-founder. Still in development.",
       },
       {
         role: "Frontend developer",
         org: "University restaurant platform, UFCG",
         dates: "Jun – Sep 2025",
-        summary: "Course project in a team of 15. I built the login, the dashboard with ECharts and its connection to the API. The university later took the platform over and hired part of the team.",
+        summary: "A course project with a team of 15 to help the university restaurant follow meals, payments and usage. I built the login and the dashboard. The university later took the platform over.",
       },
       {
         role: "Developer and data analyst",
-        org: "SACCEEI research and extension project, UFCG",
+        org: "SACCEEI project, UFCG",
         dates: "Mar – Nov 2024",
-        summary: "I built the website where students answered a course survey and analyzed the answers. The findings informed about six changes in teaching assignments.",
+        summary: "A website where students answered a survey about their courses. I built the site and analyzed the answers, and the findings informed changes in teaching assignments.",
       },
       {
         role: "Volunteer teaching assistant",
         org: "Programming Language 2, UFCG",
         dates: "2023.2 and 2026.1",
-        summary: "Object-oriented programming in Java for about 100 students per term.",
+        summary: "I helped students with object-oriented programming in Java.",
       },
     ],
     educationTitle: "Education and certificates",
@@ -272,144 +252,104 @@ const en: Content = {
   },
   projects: {
     title: "Projects",
-    mimo: {
-      status: "Live, used by real users",
-      text: "Private Secret Santa exchanges for friends and families: invitations, the draw, and a private reveal of who you give a gift to. I run the frontend, the API and the Google Cloud infrastructure, built with AI agents under my direction.",
-      facts: [
-        "React, NestJS, PostgreSQL with Drizzle",
-        "Cloud Run, Terraform and keyless deploys from GitHub Actions",
-        "One real exchange had about 12 participants",
-      ],
-      alt: "Mimo Secreto invitation page in English, dark theme",
-      action: "Open Mimo Secreto",
+    intro: "Things I build in my own time, mostly around full-stack development, backend services, and developer tools.",
+    featured: {
+      mimo: {
+        name: "Mimo Secreto",
+        status: "Live",
+        text: "Private Secret Santa exchanges for groups, used by real users.",
+        stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
+        alt: "Mimo Secreto invitation page in English, dark theme",
+        links: [{ label: "Visit the website", href: links.mimo }],
+      },
+      goanime: {
+        name: "GoAnime Web",
+        status: "Open source",
+        text: "A web interface for the GoAnime tool that queues downloads.",
+        stack: "Go · Hono · React · Docker · GitHub Actions",
+        alt: "GoAnime Web library tab listing two series with their episodes",
+        links: [{ label: "View on GitHub", href: links.goanime }],
+      },
+      rhs: {
+        name: "RHS, Ramon Home Server",
+        status: "Open source",
+        text: "An API and web client that list my home-lab services and share text between my devices over Tailscale.",
+        stack: "Rust · Axum · Redis · React",
+        alt: "",
+        links: [
+          { label: "API on GitHub", href: links.rhsRust },
+          { label: "Web client on GitHub", href: links.rhsWeb },
+        ],
+      },
     },
-    goanime: {
-      status: "Open source, in daily use at home",
-      text: "A web interface and service for GoAnime, an open-source Go tool by another author. Search, pick episodes and queue downloads that land in a library ready for Jellyfin. Built with AI agents under my direction.",
-      facts: [
-        "Go bridge, Hono server, React 19 interface",
-        "Queue with retries and recovery after a restart",
-        "176 Vitest tests and 20 Go test functions passing",
-      ],
-      alt: "GoAnime Web library tab listing two series with their episodes",
-      action: "View on GitHub",
-    },
-    research: {
-      title: "Research result I worked on",
-      text: "VSentinel compares AI code-review tools by injecting known bugs into pull requests and asking people which bugs each review found. I built the platform's sign-in, review APIs and deployment, and evaluated 16 reviews myself.",
-      figure: "74%",
-      figureLabel: "of injected bugs found by the best of 5 tools",
-      facts: [
-        { value: "12", label: "open-source repositories in 4 languages" },
-        { value: "96", label: "injected bugs" },
-        { value: "118", label: "AI reviews evaluated by people" },
-      ],
-      note: "The study measured only how many bugs each tool found, not false alarms.",
-    },
-    indexTitle: "All projects",
-    filters: { all: "All", personal: "Personal", research: "Research", university: "University" },
+    otherTitle: "Other work",
+    otherIntro: "R&D at UFCG with VTEX, university projects and a startup. The code is private.",
+    filters: { all: "All", research: "R&D", university: "University", personal: "Startup" },
     shown: (n) => (n === 1 ? "1 project" : `${n} projects`),
     list: [
       {
-        name: "Mimo Secreto",
-        group: "personal",
-        year: "2026",
-        status: "Live",
-        text: "Secret Santa exchanges for groups, used by real users.",
-        stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
-        links: [{ label: "Website", href: links.mimo }],
-      },
-      {
-        name: "GoAnime Web",
-        group: "personal",
-        year: "2026",
-        status: "Open source",
-        text: "Web interface for the GoAnime tool that queues downloads for a Jellyfin library.",
-        stack: "Go · Hono · React · Docker · GitHub Actions",
-        links: [{ label: "GitHub", href: links.goanime }],
-      },
-      {
-        name: "RHS, Ramon Home Server",
-        group: "personal",
-        year: "2026",
-        status: "Open source",
-        text: "API and web client that list my home-lab services and share text between my devices over Tailscale.",
-        stack: "Rust · Axum · Redis · React",
-        links: [
-          { label: "API", href: links.rhsRust },
-          { label: "Web client", href: links.rhsWeb },
-        ],
-      },
-      {
-        name: "Plantão em Dia",
-        group: "personal",
-        year: "2026",
-        status: "In development",
-        text: "Shift and pay tracking for on-call doctors. Private repositories.",
-        stack: "Expo · React Native · Bun · Hono · PostgreSQL",
-        links: [],
-      },
-      {
-        name: "PR auto-fix agent research",
+        name: "AI agent that fixes pull requests",
         group: "research",
         year: "2026",
         status: "Ongoing",
-        text: "Can an AI agent fix a code-review comment on its own? Compared against the real merged fix.",
+        text: "Can an AI agent fix a code-review comment on its own?",
         stack: "Python · TypeScript · Hono",
-        links: [],
       },
       {
         name: "VSentinel",
         group: "research",
         year: "2026",
-        status: "Internal",
-        text: "Platform for people to evaluate AI code reviews against injected bugs.",
+        status: "Ongoing",
+        text: "People check which planted bugs each AI code review finds.",
         stack: "NestJS · Prisma · PostgreSQL · Redis · Docker",
-        links: [],
       },
       {
-        name: "Server-driven UI backend",
+        name: "Backend for AI-generated pages",
         group: "research",
         year: "2025",
         status: "Prototype",
-        text: "Backend for AI-generated pages stored as versioned layouts.",
+        text: "Stores the layouts of pages generated by AI.",
         stack: "NestJS · GraphQL · TypeORM · PostgreSQL",
-        links: [],
       },
       {
         name: "Shoreline Charts prototype",
         group: "research",
         year: "2024",
         status: "Prototype",
-        text: "Chart components and a custom legend for VTEX's design system.",
+        text: "Chart components for VTEX's design system.",
         stack: "React · Apache ECharts",
-        links: [],
+      },
+      {
+        name: "Plantão em Dia",
+        group: "personal",
+        year: "2026",
+        status: "In development",
+        text: "Shift and pay tracking for on-call doctors.",
+        stack: "Expo · React Native · Bun · Hono · PostgreSQL",
       },
       {
         name: "University restaurant platform",
         group: "university",
         year: "2025",
         status: "Adopted by UFCG",
-        text: "Management dashboard for meals, payments and usage. Team of 15.",
+        text: "Dashboard for meals, payments and usage.",
         stack: "React · Vite · Tailwind CSS · ECharts",
-        links: [],
       },
       {
         name: "SACCEEI",
         group: "university",
         year: "2024",
         status: "Finished",
-        text: "Student survey website and the analysis behind teaching-assignment changes.",
+        text: "Student survey website and its analysis.",
         stack: "Next.js · FastAPI · PostgreSQL · Pandas",
-        links: [],
       },
     ],
   },
   contact: {
     title: "Say hello",
-    lead: "I'm open to full-stack, backend and frontend roles, internships and research. Email is the fastest way to reach me.",
+    lead: "Thanks for stopping by! Feel free to explore my projects or say hello.",
     emailLabel: "Email",
-    elsewhere: "Also on",
+    elsewhere: "Connect",
     formTitle: "Write a message",
     formNote: "This opens the message in your email app. Nothing is sent from this page.",
     name: "Your name",
@@ -421,10 +361,11 @@ const en: Content = {
 };
 
 const pt: Content = {
-  langName: "Português",
   switchTo: "Read in English",
   role: "Desenvolvedor full-stack",
   location: "São Paulo, SP",
+  skip: "Pular para o conteúdo",
+  sectionsLabel: "Seções",
   sidebar: {
     showContacts: "Mostrar contatos",
     hideContacts: "Ocultar contatos",
@@ -435,45 +376,36 @@ const pt: Content = {
   },
   tabs: { about: "Sobre", resume: "Currículo", projects: "Projetos", contact: "Contato" },
   about: {
-    title: "Construo software de ponta a ponta, da interface à nuvem.",
-    lead: "Desenvolvedor full-stack e estudante de Ciência da Computação na UFCG. Sou bolsista de P&D na parceria da universidade com a VTEX.",
-    body: "No meu tempo livre mantenho o Mimo Secreto, um app de amigo secreto usado por usuários reais, e um pequeno servidor em casa com os serviços que uso todo dia. Estou aprendendo Rust construindo a API que roda nele.",
-    primary: "Enviar um e-mail",
-    secondary: "Ver projetos",
+    title: "Adoro construir software de ponta a ponta, da interface à API e à nuvem onde ele roda.",
+    lead: "Estudo Ciência da Computação na Universidade Federal de Campina Grande (UFCG) e contribuo com os projetos de P&D da universidade em parceria com a VTEX.",
+    body: "Fora isso, testo ferramentas e ideias novas em projetos pessoais, principalmente de desenvolvimento full-stack, serviços de backend e ferramentas para desenvolvedores. Em casa mantenho um pequeno servidor com os serviços que uso todo dia, e estou aprendendo Rust construindo a API que roda nele.",
+    primary: "Diga olá",
+    secondary: "Ver meus projetos",
     featured: "no ar, usado por usuários reais",
-    featuredAction: "Ver como foi feito",
-    nowTitle: "No que estou trabalhando",
+    featuredAction: "Ver o projeto",
+    nowTitle: "O que estou fazendo",
     now: [
       {
-        name: "Pesquisa em revisão de código com IA",
-        where: "Parceria de P&D UFCG e VTEX",
-        text: "Login, APIs de revisões e deploy do VSentinel, e um experimento em que um agente de IA corrige comentários de revisão em pull requests.",
-      },
-      {
-        name: "Plantão em Dia",
-        where: "Cofundador, produto e tecnologia",
-        text: "App e API para médicos plantonistas acompanharem seus plantões e quanto cada um deve pagar. Em desenvolvimento.",
+        name: "P&D na UFCG",
+        where: "Em parceria com a VTEX",
+        text: "Projetos de pesquisa sobre revisão de código com IA e ferramentas para desenvolvedores, da API ao deploy.",
       },
       {
         name: "Mimo Secreto",
-        where: "Produto pessoal, no ar",
-        text: "Amigos secretos privados para grupos. React e NestJS no Google Cloud, configurado com Terraform.",
+        where: "No ar",
+        text: "Amigos secretos privados para grupos, usado por usuários reais.",
       },
       {
-        name: "Home lab",
-        where: "Servidor Ubuntu em casa",
-        text: "Serviços em Docker atrás de Caddy e Tailscale, incluindo o RHS, minha API em Rust para compartilhar texto entre dispositivos.",
+        name: "GoAnime Web",
+        where: "Código aberto",
+        text: "Uma interface web para a ferramenta GoAnime que coloca downloads na fila.",
+      },
+      {
+        name: "Servidor em casa",
+        where: "Aprendendo Rust",
+        text: "Um pequeno servidor com os serviços que uso todo dia, e o RHS, a API em Rust que roda nele.",
       },
     ],
-    flowTitle: "Como trabalho com agentes de IA",
-    flowIntro: "Uso Claude Code e Codex todo dia. As decisões continuam comigo.",
-    flow: [
-      { step: "Decidir", text: "Escolho o produto, a arquitetura e os requisitos." },
-      { step: "Escrever a issue", text: "Cada issue diz o que construir e como saber que funciona." },
-      { step: "O agente implementa", text: "Um agente implementa em um pull request." },
-      { step: "Ler e fazer merge", text: "Leio o código de cada pull request antes do merge." },
-    ],
-    flowEvidence: "No Plantão em Dia escrevi todas as 65 issues e abri todos os 43 pull requests aceitos.",
   },
   resume: {
     title: "Currículo",
@@ -481,29 +413,29 @@ const pt: Content = {
     jobs: [
       {
         role: "Bolsista de P&D em Engenharia de Software",
-        org: "Parceria de P&D UFCG e VTEX",
+        org: "UFCG, em parceria com a VTEX",
         dates: "nov 2024 – atual",
-        summary: "Projeto de pesquisa da universidade, 20 horas por semana, em uma equipe de 10 pessoas. Os professores definem os projetos.",
+        summary: "Contribuo com os projetos de P&D da universidade com a VTEX, 20 horas por semana. Os professores definem os projetos. Estes são os que trabalhei.",
         parts: [
           {
-            name: "Pesquisa de agente que corrige PRs",
+            name: "Agente de IA que corrige pull requests",
             dates: "nov 2026 – atual",
-            text: "Testa se um agente de IA consegue corrigir, sem supervisão humana, um comentário deixado por um bot de revisão de código. Escrevi o experimento em Python que compara a mudança do agente com a correção real aceita no repositório: 37 comentários reais, Cursor CLI, Claude Code e mini-swe-agent, 333 execuções por rodada. O time de experiência do desenvolvedor da VTEX aprovou a continuidade do projeto.",
+            text: "Um experimento para saber se um agente de IA consegue corrigir um comentário deixado por um bot de revisão de código, comparando com a correção real aceita no repositório. Escrevi o experimento em Python e apresentei os resultados ao time de experiência do desenvolvedor da VTEX.",
           },
           {
-            name: "VSentinel, avaliação de revisões de código por IA",
+            name: "VSentinel",
             dates: "mar 2026 – atual",
-            text: "Plataforma interna em que pessoas verificam quais bugs injetados de propósito cada revisão de IA encontra. Construí o login com GitHub, a validação de sessão, os endpoints de revisões e o deploy em containers com NestJS, Prisma, PostgreSQL e Redis: 82 commits e 20 pull requests aceitos.",
+            text: "Uma plataforma em que pessoas verificam quais bugs plantados cada revisão de código por IA encontra. Construí o login com GitHub, as APIs de revisões e o deploy.",
           },
           {
-            name: "Backend de UI dirigida pelo servidor, guiada por IA",
+            name: "Backend para páginas geradas por IA",
             dates: "nov 2025 – mar 2026",
-            text: "Líder técnico na prática de uma equipe de quatro pessoas. Propus a arquitetura de um backend NestJS e GraphQL que guarda layouts de página versionados. Protótipo de pesquisa.",
+            text: "Um backend em NestJS e GraphQL que guarda layouts de páginas. Propus a arquitetura e liderei o trabalho de uma equipe de quatro pessoas.",
           },
           {
             name: "Protótipo Shoreline Charts",
             dates: "nov 2024 – jan 2025",
-            text: "Cerca de seis componentes de gráfico com Apache ECharts para um protótipo de gráficos no design system Shoreline da VTEX, incluindo o sistema de legendas que ficou comigo. Testado pelos stakeholders, não foi para produção.",
+            text: "Componentes de gráfico com Apache ECharts para o design system Shoreline da VTEX, incluindo o sistema de legendas. Um protótipo que não foi para produção.",
           },
         ],
       },
@@ -511,25 +443,25 @@ const pt: Content = {
         role: "Cofundador, produto e tecnologia",
         org: "Plantão em Dia",
         dates: "out 2026 – atual",
-        summary: "Startup em estágio inicial, com uma sócia da área de negócios. API com Bun, Hono, PostgreSQL e um contrato OpenAPI de 51 operações; app Android e iOS com Expo e React Native. 633 testes declarados na API e 629 passando no app. Ainda em desenvolvimento, sem lançamento.",
+        summary: "App e API para médicos plantonistas acompanharem seus plantões e pagamentos, feito com uma sócia da área de negócios. Ainda em desenvolvimento.",
       },
       {
         role: "Desenvolvedor frontend",
         org: "Plataforma do restaurante universitário, UFCG",
         dates: "jun – set 2025",
-        summary: "Projeto de disciplina em uma equipe de 15 pessoas. Construí o login, o painel com ECharts e a integração com a API. Depois a universidade assumiu a plataforma e contratou parte da equipe.",
+        summary: "Projeto de disciplina com uma equipe de 15 pessoas para o restaurante universitário acompanhar refeições, pagamentos e uso. Construí o login e o painel. Depois a universidade assumiu a plataforma.",
       },
       {
         role: "Desenvolvedor e analista de dados",
-        org: "Projeto de pesquisa e extensão SACCEEI, UFCG",
+        org: "Projeto SACCEEI, UFCG",
         dates: "mar – nov 2024",
-        summary: "Construí o site em que estudantes responderam a uma pesquisa sobre as disciplinas e analisei as respostas. Os resultados embasaram cerca de seis mudanças na distribuição de disciplinas.",
+        summary: "Um site em que estudantes responderam a uma pesquisa sobre as disciplinas. Construí o site e analisei as respostas, e os resultados embasaram mudanças na distribuição de disciplinas.",
       },
       {
         role: "Monitor voluntário",
         org: "Linguagem de Programação 2, UFCG",
         dates: "2023.2 e 2026.1",
-        summary: "Programação orientada a objetos em Java para cerca de 100 estudantes por período.",
+        summary: "Ajudei estudantes com programação orientada a objetos em Java.",
       },
     ],
     educationTitle: "Formação e certificados",
@@ -570,144 +502,104 @@ const pt: Content = {
   },
   projects: {
     title: "Projetos",
-    mimo: {
-      status: "No ar, usado por usuários reais",
-      text: "Amigos secretos privados para amigos e famílias: convites, sorteio e uma revelação privada de quem você vai presentear. Cuido do frontend, da API e da infraestrutura no Google Cloud, construídos com agentes de IA sob minha direção.",
-      facts: [
-        "React, NestJS, PostgreSQL com Drizzle",
-        "Cloud Run, Terraform e deploy sem chaves pelo GitHub Actions",
-        "Um amigo secreto real teve cerca de 12 participantes",
-      ],
-      alt: "Página de um amigo secreto já sorteado no Mimo Secreto, tema escuro",
-      action: "Abrir o Mimo Secreto",
+    intro: "Coisas que construo no meu tempo livre, principalmente de desenvolvimento full-stack, serviços de backend e ferramentas para desenvolvedores.",
+    featured: {
+      mimo: {
+        name: "Mimo Secreto",
+        status: "No ar",
+        text: "Amigos secretos privados para grupos, usado por usuários reais.",
+        stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
+        alt: "Página de um amigo secreto já sorteado no Mimo Secreto, tema escuro",
+        links: [{ label: "Visitar o site", href: links.mimo }],
+      },
+      goanime: {
+        name: "GoAnime Web",
+        status: "Código aberto",
+        text: "Uma interface web para a ferramenta GoAnime que coloca downloads na fila.",
+        stack: "Go · Hono · React · Docker · GitHub Actions",
+        alt: "Aba Biblioteca do GoAnime Web listando duas séries com seus episódios",
+        links: [{ label: "Ver no GitHub", href: links.goanime }],
+      },
+      rhs: {
+        name: "RHS, Ramon Home Server",
+        status: "Código aberto",
+        text: "Uma API e um cliente web que listam os serviços do meu home lab e compartilham texto entre meus dispositivos via Tailscale.",
+        stack: "Rust · Axum · Redis · React",
+        alt: "",
+        links: [
+          { label: "API no GitHub", href: links.rhsRust },
+          { label: "Cliente web no GitHub", href: links.rhsWeb },
+        ],
+      },
     },
-    goanime: {
-      status: "Código aberto, em uso diário em casa",
-      text: "Uma interface web e um serviço para o GoAnime, ferramenta open source em Go de outro autor. Busque, escolha episódios e coloque downloads na fila, que chegam a uma biblioteca pronta para o Jellyfin. Construído com agentes de IA sob minha direção.",
-      facts: [
-        "Ponte em Go, servidor Hono, interface em React 19",
-        "Fila com novas tentativas e recuperação após reiniciar",
-        "176 testes Vitest e 20 funções de teste em Go passando",
-      ],
-      alt: "Aba Biblioteca do GoAnime Web listando duas séries com seus episódios",
-      action: "Ver no GitHub",
-    },
-    research: {
-      title: "Resultado de pesquisa em que trabalhei",
-      text: "O VSentinel compara ferramentas de revisão de código por IA injetando bugs conhecidos em pull requests e perguntando a pessoas quais bugs cada revisão encontrou. Construí o login, as APIs de revisões e o deploy da plataforma, e avaliei 16 revisões.",
-      figure: "74%",
-      figureLabel: "dos bugs injetados encontrados pela melhor de 5 ferramentas",
-      facts: [
-        { value: "12", label: "repositórios open source em 4 linguagens" },
-        { value: "96", label: "bugs injetados" },
-        { value: "118", label: "revisões de IA avaliadas por pessoas" },
-      ],
-      note: "O estudo mediu só quantos bugs cada ferramenta encontrou, não os alarmes falsos.",
-    },
-    indexTitle: "Todos os projetos",
-    filters: { all: "Todos", personal: "Pessoais", research: "Pesquisa", university: "Universidade" },
+    otherTitle: "Outros trabalhos",
+    otherIntro: "P&D na UFCG com a VTEX, projetos da universidade e uma startup. O código é privado.",
+    filters: { all: "Todos", research: "P&D", university: "Universidade", personal: "Startup" },
     shown: (n) => (n === 1 ? "1 projeto" : `${n} projetos`),
     list: [
       {
-        name: "Mimo Secreto",
-        group: "personal",
-        year: "2026",
-        status: "No ar",
-        text: "Amigos secretos para grupos, usado por usuários reais.",
-        stack: "React · NestJS · PostgreSQL · Terraform · Google Cloud",
-        links: [{ label: "Site", href: links.mimo }],
-      },
-      {
-        name: "GoAnime Web",
-        group: "personal",
-        year: "2026",
-        status: "Código aberto",
-        text: "Interface web para a ferramenta GoAnime que enfileira downloads para uma biblioteca do Jellyfin.",
-        stack: "Go · Hono · React · Docker · GitHub Actions",
-        links: [{ label: "GitHub", href: links.goanime }],
-      },
-      {
-        name: "RHS, Ramon Home Server",
-        group: "personal",
-        year: "2026",
-        status: "Código aberto",
-        text: "API e cliente web que listam os serviços do meu home lab e compartilham texto entre meus dispositivos via Tailscale.",
-        stack: "Rust · Axum · Redis · React",
-        links: [
-          { label: "API", href: links.rhsRust },
-          { label: "Cliente web", href: links.rhsWeb },
-        ],
-      },
-      {
-        name: "Plantão em Dia",
-        group: "personal",
-        year: "2026",
-        status: "Em desenvolvimento",
-        text: "Controle de plantões e pagamentos para médicos. Repositórios privados.",
-        stack: "Expo · React Native · Bun · Hono · PostgreSQL",
-        links: [],
-      },
-      {
-        name: "Agente que corrige PRs",
+        name: "Agente de IA que corrige pull requests",
         group: "research",
         year: "2026",
         status: "Em andamento",
-        text: "Um agente de IA consegue corrigir sozinho um comentário de revisão? Comparado com a correção real aceita.",
+        text: "Um agente de IA consegue corrigir sozinho um comentário de revisão?",
         stack: "Python · TypeScript · Hono",
-        links: [],
       },
       {
         name: "VSentinel",
         group: "research",
         year: "2026",
-        status: "Interno",
-        text: "Plataforma para pessoas avaliarem revisões de código por IA contra bugs injetados.",
+        status: "Em andamento",
+        text: "Pessoas verificam quais bugs plantados cada revisão de código por IA encontra.",
         stack: "NestJS · Prisma · PostgreSQL · Redis · Docker",
-        links: [],
       },
       {
-        name: "Backend de UI dirigida pelo servidor",
+        name: "Backend para páginas geradas por IA",
         group: "research",
         year: "2025",
         status: "Protótipo",
-        text: "Backend para páginas geradas por IA, guardadas como layouts versionados.",
+        text: "Guarda os layouts de páginas geradas por IA.",
         stack: "NestJS · GraphQL · TypeORM · PostgreSQL",
-        links: [],
       },
       {
         name: "Protótipo Shoreline Charts",
         group: "research",
         year: "2024",
         status: "Protótipo",
-        text: "Componentes de gráfico e uma legenda própria para o design system da VTEX.",
+        text: "Componentes de gráfico para o design system da VTEX.",
         stack: "React · Apache ECharts",
-        links: [],
+      },
+      {
+        name: "Plantão em Dia",
+        group: "personal",
+        year: "2026",
+        status: "Em desenvolvimento",
+        text: "Controle de plantões e pagamentos para médicos.",
+        stack: "Expo · React Native · Bun · Hono · PostgreSQL",
       },
       {
         name: "Plataforma do restaurante universitário",
         group: "university",
         year: "2025",
         status: "Adotada pela UFCG",
-        text: "Painel de gestão de refeições, pagamentos e uso. Equipe de 15 pessoas.",
+        text: "Painel de refeições, pagamentos e uso.",
         stack: "React · Vite · Tailwind CSS · ECharts",
-        links: [],
       },
       {
         name: "SACCEEI",
         group: "university",
         year: "2024",
         status: "Concluído",
-        text: "Site de pesquisa com estudantes e a análise por trás de mudanças na distribuição de disciplinas.",
+        text: "Site de pesquisa com estudantes e a análise das respostas.",
         stack: "Next.js · FastAPI · PostgreSQL · Pandas",
-        links: [],
       },
     ],
   },
   contact: {
     title: "Diga olá",
-    lead: "Estou aberto a vagas full-stack, backend e frontend, estágios e pesquisa. E-mail é o jeito mais rápido de falar comigo.",
+    lead: "Obrigado pela visita! Fique à vontade para explorar meus projetos ou dizer olá.",
     emailLabel: "E-mail",
-    elsewhere: "Também estou no",
+    elsewhere: "Conecte-se",
     formTitle: "Escreva uma mensagem",
     formNote: "Isto abre a mensagem no seu app de e-mail. Nada é enviado por esta página.",
     name: "Seu nome",

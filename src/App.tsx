@@ -78,14 +78,14 @@ export function App() {
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
       >
-        {lang === "pt" ? "Pular para o conteúdo" : "Skip to content"}
+        {t.skip}
       </a>
 
       <Sidebar t={t} lang={lang} onLang={setLang} />
 
       <main id="main" className="relative mt-3 overflow-hidden rounded-[20px] border border-line bg-panel sm:mt-6 lg:mt-0">
         <nav
-          aria-label={lang === "pt" ? "Seções" : "Sections"}
+          aria-label={t.sectionsLabel}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/90 backdrop-blur-md lg:absolute lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-auto lg:rounded-bl-[20px] lg:border-t-0 lg:border-b lg:border-l lg:bg-raised"
         >
           <ul className="mx-auto flex max-w-lg justify-around lg:gap-2 lg:px-6">

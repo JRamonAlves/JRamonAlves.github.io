@@ -1,10 +1,10 @@
 import mimoEn from "../assets/mimo-en.webp";
 import mimoPt from "../assets/mimo-pt.webp";
 import { links, type Lang } from "../content";
-import { GiftIcon, PulseIcon, ResearchIcon, ServerIcon } from "../components/Icons";
+import { CodeIcon, GiftIcon, ResearchIcon, ServerIcon } from "../components/Icons";
 import { PageTitle, SectionTitle, type Go, type PageProps } from "./shared";
 
-const nowIcons = [ResearchIcon, PulseIcon, GiftIcon, ServerIcon];
+const nowIcons = [ResearchIcon, GiftIcon, CodeIcon, ServerIcon];
 
 export function About({ t, lang, headingRef, go }: PageProps & { lang: Lang; go: Go }) {
   const a = t.about;
@@ -12,7 +12,7 @@ export function About({ t, lang, headingRef, go }: PageProps & { lang: Lang; go:
   return (
     <>
       <header className="max-w-[52rem]">
-        <PageTitle headingRef={headingRef} className="text-[clamp(2rem,1.25rem+2.3vw,3.1rem)] leading-[1.08] tracking-[-0.015em]">
+        <PageTitle headingRef={headingRef} className="text-[clamp(1.9rem,1.2rem+2vw,2.75rem)] leading-[1.1] tracking-[-0.015em]">
           {a.title}
         </PageTitle>
         <p className="mt-6 max-w-[40rem] text-lg leading-relaxed sm:text-xl">{a.lead}</p>
@@ -78,21 +78,6 @@ export function About({ t, lang, headingRef, go }: PageProps & { lang: Lang; go:
             );
           })}
         </ul>
-      </section>
-
-      <section aria-labelledby="flow" className="mt-20 sm:mt-24">
-        <SectionTitle id="flow">{a.flowTitle}</SectionTitle>
-        <p className="mt-3 max-w-[40rem] text-lg text-muted">{a.flowIntro}</p>
-        <ol className="relative mt-8 grid gap-7 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          {a.flow.map((s) => (
-            <li key={s.step} className="relative border-t-2 border-line pt-5 first:border-gold">
-              <span aria-hidden="true" className="absolute -top-[7px] left-0 size-3 rounded-full bg-gold" />
-              <h3 className="text-lg font-semibold">{s.step}</h3>
-              <p className="mt-1.5 leading-relaxed text-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 max-w-[44rem] text-xl leading-snug text-balance sm:text-2xl">{a.flowEvidence}</p>
       </section>
     </>
   );
