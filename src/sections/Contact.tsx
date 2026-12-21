@@ -18,62 +18,62 @@ export function Contact({ t, headingRef }: PageProps) {
   }
 
   const field =
-    "mt-2 block w-full rounded-xl border border-line bg-ink px-4 py-3 text-base text-text placeholder:text-muted/70 focus:border-gold focus:outline-none";
+    "mt-1.5 block w-full rounded-xl border border-line bg-ink px-3.5 py-2 text-[15px] text-text placeholder:text-muted/70 focus:border-gold focus:outline-none";
 
   return (
     <>
-      <PageTitle headingRef={headingRef} className="text-[clamp(2.4rem,1.4rem+4vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+      <PageTitle headingRef={headingRef} className="text-[clamp(2rem,1.4rem+2vw,2.75rem)] leading-tight">
         {c.title}
       </PageTitle>
-      <p className="mt-5 max-w-[38rem] text-lg leading-relaxed text-muted sm:text-xl">{c.lead}</p>
+      <p className="mt-3 max-w-[38rem] leading-relaxed text-muted sm:text-lg">{c.lead}</p>
 
-      <section aria-label={c.emailLabel} className="mt-10 border-y border-line py-8">
-        <p className="text-muted">{c.emailLabel}</p>
-        <div className="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={`mailto:${links.email}`} className="link text-[clamp(1.25rem,0.7rem+2.6vw,2.4rem)] font-semibold break-all">
+      <div className="mt-6 grid gap-10 border-t border-line pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+        <section aria-label={c.emailLabel}>
+          <p className="text-sm text-muted">{c.emailLabel}</p>
+          <a href={`mailto:${links.email}`} className="link mt-1 block text-xl font-semibold break-all sm:text-2xl">
             {links.email}
           </a>
           <button
             type="button"
             onClick={() => copy(links.email)}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-muted hover:border-gold hover:text-gold"
+            className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-3.5 text-[15px] text-muted hover:border-gold hover:text-gold"
           >
-            {copied ? <CheckIcon width={18} height={18} /> : <CopyIcon width={18} height={18} />}
+            {copied ? <CheckIcon width={17} height={17} /> : <CopyIcon width={17} height={17} />}
             <span aria-live="polite">{copied ? t.sidebar.copied : t.sidebar.copy}</span>
           </button>
-        </div>
-        <p className="mt-6 text-muted">{c.elsewhere}</p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <a href={links.linkedin} className="out-button text-lg">
-            <ProfileIcon /> LinkedIn
-          </a>
-          <a href={links.github} className="out-button text-lg">
-            <CodeIcon /> GitHub
-          </a>
-        </div>
-      </section>
-
-      <section aria-labelledby="write" className="mt-12 max-w-[40rem]">
-        <h2 id="write" className="text-2xl font-semibold">
-          {c.formTitle}
-        </h2>
-        <p className="mt-2 text-muted">{c.formNote}</p>
-        <form onSubmit={openMail} className="mt-6 grid gap-5">
-          <label className="block">
-            <span className="text-[15px]">{c.name}</span>
-            <input className={field} name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
-          <label className="block">
-            <span className="text-[15px]">{c.message}</span>
-            <textarea className={`${field} min-h-36 resize-y`} name="message" required value={message} onChange={(e) => setMessage(e.target.value)} />
-          </label>
-          <div>
-            <button type="submit" className="ts-button">
-              <span>{c.send}</span>
-            </button>
+          <p className="mt-7 text-sm text-muted">{c.elsewhere}</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <a href={links.linkedin} className="out-button text-[15px]">
+              <ProfileIcon /> LinkedIn
+            </a>
+            <a href={links.github} className="out-button text-[15px]">
+              <CodeIcon /> GitHub
+            </a>
           </div>
-        </form>
-      </section>
+        </section>
+
+        <section aria-labelledby="write">
+          <h2 id="write" className="text-xl font-semibold">
+            {c.formTitle}
+          </h2>
+          <form onSubmit={openMail} className="mt-3 grid gap-3.5">
+            <label className="block">
+              <span className="text-sm">{c.name}</span>
+              <input className={field} name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+            </label>
+            <label className="block">
+              <span className="text-sm">{c.message}</span>
+              <textarea className={`${field} min-h-20 resize-y`} name="message" required value={message} onChange={(e) => setMessage(e.target.value)} />
+            </label>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button type="submit" className="ts-button text-base">
+                <span>{c.send}</span>
+              </button>
+              <p className="max-w-[16rem] text-sm leading-snug text-muted">{c.formNote}</p>
+            </div>
+          </form>
+        </section>
+      </div>
     </>
   );
 }

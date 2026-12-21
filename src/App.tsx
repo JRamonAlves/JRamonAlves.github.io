@@ -73,7 +73,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-[1240px] px-3 pt-3 pb-28 sm:px-6 sm:pt-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-10 xl:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="mx-auto max-w-[1240px] px-3 pt-3 pb-28 sm:px-6 sm:pt-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 xl:grid-cols-[320px_minmax(0,1fr)]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
@@ -107,14 +107,14 @@ export function App() {
           </ul>
         </nav>
 
-        <div key={tab} id={tab} className="page-enter px-5 pt-8 pb-10 sm:px-8 sm:pt-10 lg:px-10 lg:pt-24 xl:px-12">
+        <div key={tab} id={tab} className="page-enter px-5 pt-8 pb-10 sm:px-8 sm:pt-10 lg:px-10 lg:pt-20 xl:px-12">
           {tab === "about" && <About t={t} headingRef={headingRef} go={go} />}
           {tab === "resume" && <Resume t={t} headingRef={headingRef} />}
           {tab === "projects" && <Projects t={t} lang={lang} headingRef={headingRef} />}
           {tab === "contact" && <Contact t={t} headingRef={headingRef} />}
         </div>
 
-        <footer className="border-t border-line px-5 py-6 text-sm text-muted sm:px-8 lg:px-10 xl:px-12">
+        <footer className="border-t border-line px-5 py-4 text-sm text-muted sm:px-8 lg:px-10 xl:px-12">
           © 2026 José Ramon Severo Alves. {t.footer}
         </footer>
       </main>
