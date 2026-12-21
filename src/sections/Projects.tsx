@@ -20,9 +20,13 @@ function ProjectText({ id, project }: { id: string; project: Featured }) {
       <p className="mt-1 text-gold">{project.status}</p>
       <p className="mt-4 max-w-[36rem] text-xl leading-snug text-balance">{project.text}</p>
       <p className="mt-3 text-muted">{project.stack}</p>
-      <div className="mt-4 flex flex-wrap gap-x-6">
+      <div className="mt-5 flex flex-wrap gap-3">
         {project.links.map((l) => (
-          <a key={l.href} href={l.href} className="link inline-flex min-h-11 items-center gap-1 text-lg">
+          <a
+            key={l.href}
+            href={l.href}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-raised px-4 text-[17px] transition-colors hover:border-gold hover:text-gold"
+          >
             {l.label}
             <OutIcon />
           </a>
