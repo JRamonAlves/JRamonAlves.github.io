@@ -186,12 +186,6 @@ const en: Content = {
         ],
       },
       {
-        role: "Co-founder, product and technology",
-        org: "Plantão em Dia",
-        dates: "Oct 2026 – now",
-        summary: "A mobile app and API for on-call doctors to track their shifts and pay, built with a business-side co-founder. Still in development.",
-      },
-      {
         role: "Frontend developer",
         org: "University restaurant platform, UFCG",
         dates: "Jun – Sep 2025",
@@ -432,12 +426,6 @@ const pt: Content = {
             text: "Componentes de gráfico com Apache ECharts para o design system Shoreline da VTEX, incluindo o sistema de legendas. Um protótipo que não foi para produção.",
           },
         ],
-      },
-      {
-        role: "Cofundador, produto e tecnologia",
-        org: "Plantão em Dia",
-        dates: "out 2026 – atual",
-        summary: "App e API para médicos plantonistas acompanharem seus plantões e pagamentos, feito com uma sócia da área de negócios. Ainda em desenvolvimento.",
       },
       {
         role: "Desenvolvedor frontend",
