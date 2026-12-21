@@ -25,7 +25,7 @@ function ProjectText({ id, project }: { id: string; project: Featured }) {
           <a
             key={l.href}
             href={l.href}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-raised px-4 text-[17px] transition-colors hover:border-gold hover:text-gold"
+            className="out-button text-[17px]"
           >
             {l.label}
             <OutIcon />

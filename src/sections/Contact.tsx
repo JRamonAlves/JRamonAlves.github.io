@@ -43,11 +43,11 @@ export function Contact({ t, headingRef }: PageProps) {
           </button>
         </div>
         <p className="mt-6 text-muted">{c.elsewhere}</p>
-        <div className="mt-1 flex flex-wrap gap-x-6">
-          <a href={links.linkedin} className="link inline-flex min-h-11 items-center gap-2 text-lg">
+        <div className="mt-3 flex flex-wrap gap-3">
+          <a href={links.linkedin} className="out-button text-lg">
             <ProfileIcon /> LinkedIn
           </a>
-          <a href={links.github} className="link inline-flex min-h-11 items-center gap-2 text-lg">
+          <a href={links.github} className="out-button text-lg">
             <CodeIcon /> GitHub
           </a>
         </div>

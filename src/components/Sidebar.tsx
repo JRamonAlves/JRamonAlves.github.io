@@ -73,11 +73,11 @@ export function Sidebar({ t, lang, onLang }: Props) {
 
         <hr className="my-5 border-line lg:my-7" />
 
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a href={links.github} className="inline-flex min-h-11 items-center gap-2 text-muted hover:text-text" rel="me">
+        <div className="flex flex-wrap gap-3">
+          <a href={links.github} className="out-button flex-1 justify-center text-[15px]" rel="me">
             <CodeIcon /> GitHub
           </a>
-          <a href={links.linkedin} className="inline-flex min-h-11 items-center gap-2 text-muted hover:text-text" rel="me">
+          <a href={links.linkedin} className="out-button flex-1 justify-center text-[15px]" rel="me">
             <ProfileIcon /> LinkedIn
           </a>
         </div>

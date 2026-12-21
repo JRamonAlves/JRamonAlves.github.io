@@ -51,15 +51,15 @@ export function Resume({ t, headingRef }: PageProps) {
                 </div>
                 <p className="mt-1 text-muted">{item.where}</p>
                 {(item.text || item.link) && (
-                  <p className="mt-2 leading-relaxed text-muted">
-                    {item.text}{" "}
+                  <div className="mt-2 leading-relaxed text-muted">
+                    {item.text && <p>{item.text}</p>}
                     {item.link && (
-                      <a href={item.link.href} className="link inline-flex items-center gap-0.5">
+                      <a href={item.link.href} className="out-button mt-3 text-[15px]">
                         {item.link.label}
                         <OutIcon width={16} height={16} />
                       </a>
                     )}
-                  </p>
+                  </div>
                 )}
               </li>
             ))}
