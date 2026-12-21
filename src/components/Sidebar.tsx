@@ -12,14 +12,14 @@ export function Sidebar({ t, lang, onLang }: Props) {
   const { copied, copy } = useCopy();
 
   return (
-    <aside className="relative rounded-[20px] border border-line bg-panel p-4 sm:p-6 lg:sticky lg:top-6 lg:p-6">
-      <div className="flex flex-wrap items-center gap-4 pr-10 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-4 lg:pr-0">
+    <aside className="relative rounded-[20px] border border-line bg-panel p-4 sm:p-6 lg:sticky lg:top-6 lg:p-7">
+      <div className="flex flex-wrap items-center gap-4 pr-10 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-6 lg:pr-0">
         <img
           src={photo}
           alt="José Ramon Severo Alves"
           width={320}
           height={320}
-          className="size-20 shrink-0 rounded-2xl bg-raised object-cover sm:size-24 lg:mx-auto lg:size-32 lg:rounded-3xl"
+          className="size-20 shrink-0 rounded-2xl bg-raised object-cover sm:size-24 lg:mx-auto lg:size-40 lg:rounded-3xl"
         />
         <div className="min-w-[140px] flex-1 lg:text-center">
           <p className="text-xl leading-tight font-semibold text-balance [overflow-wrap:anywhere] sm:text-2xl">José Ramon Severo Alves</p>
@@ -39,7 +39,7 @@ export function Sidebar({ t, lang, onLang }: Props) {
       </button>
 
       <div id={listId} className={`${open ? "block" : "hidden"} lg:block`}>
-        <hr className="my-5 border-line lg:my-5" />
+        <hr className="my-5 border-line lg:my-7" />
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
           <li className="flex items-start gap-3.5">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-line bg-raised text-gold">
@@ -71,7 +71,7 @@ export function Sidebar({ t, lang, onLang }: Props) {
           </li>
         </ul>
 
-        <hr className="my-5 border-line lg:my-5" />
+        <hr className="my-5 border-line lg:my-7" />
 
         <div className="flex flex-wrap gap-3">
           <a href={links.github} className="out-button flex-1 justify-center text-[15px]" rel="me">
@@ -83,7 +83,7 @@ export function Sidebar({ t, lang, onLang }: Props) {
         </div>
       </div>
 
-      <hr className="my-5 border-line lg:my-5" />
+      <hr className="my-5 border-line lg:my-7" />
       <button
         type="button"
         lang={lang === "en" ? "pt-BR" : "en"}
