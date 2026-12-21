@@ -73,7 +73,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-[1240px] px-3 pt-3 pb-28 sm:px-6 sm:pt-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:pb-6 xl:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="mx-auto max-w-[1240px] px-3 pt-3 pb-28 sm:px-6 sm:pt-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-6 lg:pb-6 xl:grid-cols-[320px_minmax(0,1fr)]">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:text-ink"
@@ -83,7 +83,7 @@ export function App() {
 
       <Sidebar t={t} lang={lang} onLang={setLang} />
 
-      <main id="main" className="relative mt-3 overflow-hidden rounded-[20px] border border-line bg-panel sm:mt-6 lg:mt-0">
+      <main id="main" className="relative mt-3 flex flex-col overflow-hidden rounded-[20px] border border-line bg-panel sm:mt-6 lg:mt-0">
         <nav
           aria-label={t.sectionsLabel}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-raised/90 backdrop-blur-md lg:absolute lg:inset-x-auto lg:top-0 lg:right-0 lg:bottom-auto lg:rounded-bl-[20px] lg:border-t-0 lg:border-b lg:border-l lg:bg-raised"
@@ -107,7 +107,7 @@ export function App() {
           </ul>
         </nav>
 
-        <div key={tab} id={tab} className="page-enter px-5 pt-8 pb-10 sm:px-8 sm:pt-10 lg:px-10 lg:pt-20 xl:px-12">
+        <div key={tab} id={tab} className={`page-enter ${tab === "contact" ? "lg:flex lg:flex-1 lg:flex-col" : ""} px-5 pt-8 pb-10 sm:px-8 sm:pt-10 lg:px-10 lg:pt-20 xl:px-12`}>
           {tab === "about" && <About t={t} headingRef={headingRef} go={go} />}
           {tab === "resume" && <Resume t={t} headingRef={headingRef} />}
           {tab === "projects" && <Projects t={t} lang={lang} headingRef={headingRef} />}

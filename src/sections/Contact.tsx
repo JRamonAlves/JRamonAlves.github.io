@@ -27,7 +27,7 @@ export function Contact({ t, headingRef }: PageProps) {
       </PageTitle>
       <p className="mt-3 max-w-[38rem] leading-relaxed text-muted sm:text-lg">{c.lead}</p>
 
-      <div className="mt-6 grid gap-10 border-t border-line pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="mt-6 grid gap-10 border-t border-line pt-6 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <section aria-label={c.emailLabel}>
           <p className="text-sm text-muted">{c.emailLabel}</p>
           <a href={`mailto:${links.email}`} className="link mt-1 block text-xl font-semibold break-all sm:text-2xl">
@@ -52,18 +52,19 @@ export function Contact({ t, headingRef }: PageProps) {
           </div>
         </section>
 
-        <section aria-labelledby="write">
+        {/* On wide screens the message box grows so this panel ends level with the profile card. */}
+        <section aria-labelledby="write" className="flex flex-col">
           <h2 id="write" className="text-xl font-semibold">
             {c.formTitle}
           </h2>
-          <form onSubmit={openMail} className="mt-3 grid gap-3.5">
+          <form onSubmit={openMail} className="mt-3 flex flex-1 flex-col gap-3.5">
             <label className="block">
               <span className="text-sm">{c.name}</span>
               <input className={field} name="name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
             </label>
-            <label className="block">
+            <label className="flex flex-1 flex-col">
               <span className="text-sm">{c.message}</span>
-              <textarea className={`${field} min-h-20 resize-y`} name="message" required value={message} onChange={(e) => setMessage(e.target.value)} />
+              <textarea className={`${field} min-h-20 flex-1 resize-y`} name="message" required value={message} onChange={(e) => setMessage(e.target.value)} />
             </label>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <button type="submit" className="ts-button text-base">

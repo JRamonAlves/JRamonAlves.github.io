@@ -12,7 +12,7 @@ export function Sidebar({ t, lang, onLang }: Props) {
   const { copied, copy } = useCopy();
 
   return (
-    <aside className="relative rounded-[20px] border border-line bg-panel p-4 sm:p-6 lg:sticky lg:top-6 lg:p-7">
+    <aside className="relative rounded-[20px] border border-line bg-panel p-4 sm:p-6 lg:sticky lg:top-6 lg:self-start lg:p-7">
       <div className="flex flex-wrap items-center gap-4 pr-10 lg:flex-col lg:flex-nowrap lg:items-stretch lg:gap-6 lg:pr-0">
         <img
           src={photo}
