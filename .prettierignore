@@ -1,0 +1,7 @@
+dist
+coverage
+package-lock.json
+# Third-party files kept as they were shipped.
+src/styles/font.css
+src/styles/button.css
+src/styles/OFL.txt
