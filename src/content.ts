@@ -83,7 +83,8 @@ type Content = {
     languages: string[];
     stackTitle: string;
     stackIntro: string;
-    stack: { id: AreaId; area: string; tools: string; where: string }[];
+    /** `short` is the area's name on the Projects filter, where space is tight. */
+    stack: { id: AreaId; area: string; short?: string; tools: string; where: string }[];
   };
   projects: {
     title: string;
@@ -244,7 +245,7 @@ const en: Content = {
       { id: "data", area: "Data", tools: "PostgreSQL, Drizzle, Prisma, Redis", where: "Mimo Secreto, VSentinel, Plantão em Dia, RHS" },
       { id: "ops", area: "Cloud and ops", tools: "Docker, GitHub Actions, Terraform, Google Cloud, Cloudflare Workers, Linux, Caddy, Tailscale", where: "Mimo Secreto, GoAnime Web, home lab" },
       { id: "testing", area: "Testing", tools: "Vitest, Jest, JUnit, Go tests, TDD", where: "GoAnime Web, Plantão em Dia, VSentinel, coursework" },
-      { id: "research", area: "Research tooling", tools: "Python, Claude Code, Cursor CLI, mini-swe-agent", where: "PR auto-fix agent research" },
+      { id: "research", area: "Research tooling", short: "Research", tools: "Python, Claude Code, Cursor CLI, mini-swe-agent", where: "PR auto-fix agent research" },
     ],
   },
   projects: {
@@ -282,7 +283,7 @@ const en: Content = {
     otherTitle: "Other work",
     otherIntro: "R&D at UFCG with VTEX, university projects and a startup. The code is private.",
     filters: { all: "All", research: "R&D", university: "University", personal: "Startup" },
-    typeLabel: "Type",
+    typeLabel: "Field",
     techLabel: "Area",
     anyTech: "Any",
     empty: "No project matches these filters.",
@@ -496,9 +497,9 @@ const pt: Content = {
       { id: "mobile", area: "Mobile", tools: "React Native, Expo, Expo Router", where: "Plantão em Dia" },
       { id: "backend", area: "Backend", tools: "Node.js, NestJS, Hono, Bun, GraphQL, Go, Rust com Axum", where: "VSentinel, Mimo Secreto, Plantão em Dia, GoAnime Web, RHS" },
       { id: "data", area: "Dados", tools: "PostgreSQL, Drizzle, Prisma, Redis", where: "Mimo Secreto, VSentinel, Plantão em Dia, RHS" },
-      { id: "ops", area: "Nuvem e operação", tools: "Docker, GitHub Actions, Terraform, Google Cloud, Cloudflare Workers, Linux, Caddy, Tailscale", where: "Mimo Secreto, GoAnime Web, home lab" },
+      { id: "ops", area: "Nuvem e operação", short: "Nuvem", tools: "Docker, GitHub Actions, Terraform, Google Cloud, Cloudflare Workers, Linux, Caddy, Tailscale", where: "Mimo Secreto, GoAnime Web, home lab" },
       { id: "testing", area: "Testes", tools: "Vitest, Jest, JUnit, testes em Go, TDD", where: "GoAnime Web, Plantão em Dia, VSentinel, disciplinas" },
-      { id: "research", area: "Ferramentas de pesquisa", tools: "Python, Claude Code, Cursor CLI, mini-swe-agent", where: "Pesquisa de agente que corrige PRs" },
+      { id: "research", area: "Ferramentas de pesquisa", short: "Pesquisa", tools: "Python, Claude Code, Cursor CLI, mini-swe-agent", where: "Pesquisa de agente que corrige PRs" },
     ],
   },
   projects: {
@@ -536,7 +537,7 @@ const pt: Content = {
     otherTitle: "Outros trabalhos",
     otherIntro: "P&D na UFCG com a VTEX, projetos da universidade e uma startup. O código é privado.",
     filters: { all: "Todos", research: "P&D", university: "Universidade", personal: "Startup" },
-    typeLabel: "Tipo",
+    typeLabel: "Atuação",
     techLabel: "Área",
     anyTech: "Qualquer",
     empty: "Nenhum projeto com esses filtros.",

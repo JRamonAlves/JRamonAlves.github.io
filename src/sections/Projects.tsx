@@ -10,7 +10,11 @@ type Filter = "all" | ProjectGroup;
 const FILTERS: readonly Filter[] = ["all", "research", "university", "personal"];
 
 const chip =
-  "min-h-10 rounded-full border border-line px-3.5 text-[15px] text-muted transition-colors hover:text-text aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink";
+  "min-h-9 shrink-0 rounded-full border border-line px-3 text-sm whitespace-nowrap text-muted transition-colors hover:text-text aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink";
+
+// Each filter row stays on one line; if the panel is too narrow it scrolls sideways.
+const row = "-mx-5 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0";
+const rowLabel = "w-16 shrink-0 text-sm text-muted";
 
 const titleSize = "text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] leading-tight font-semibold";
 
@@ -92,16 +96,16 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
         <SectionTitle id="other">{p.otherTitle}</SectionTitle>
         <p className="mt-2 text-muted">{p.otherIntro}</p>
         <div className="mt-5 grid gap-3">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={p.typeLabel}>
-            <span className="w-24 text-sm text-muted">{p.typeLabel}</span>
+          <div className={row} role="group" aria-label={p.typeLabel}>
+            <span className={rowLabel}>{p.typeLabel}</span>
             {FILTERS.map((f) => (
               <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip}>
                 {p.filters[f]}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={p.techLabel}>
-            <span className="w-24 text-sm text-muted">{p.techLabel}</span>
+          <div className={row} role="group" aria-label={p.techLabel}>
+            <span className={rowLabel}>{p.techLabel}</span>
             <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip}>
               {p.anyTech}
             </button>
@@ -113,7 +117,7 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
                 onClick={() => setArea(area === row.id ? null : row.id)}
                 className={chip}
               >
-                {row.area}
+                {row.short ?? row.area}
               </button>
             ))}
           </div>
