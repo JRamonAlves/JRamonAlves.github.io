@@ -90,6 +90,11 @@ type Content = {
     otherTitle: string;
     otherIntro: string;
     filters: Record<"all" | ProjectGroup, string>;
+    typeLabel: string;
+    techLabel: string;
+    anyTech: string;
+    empty: string;
+    clear: string;
     shown: (n: number) => string;
     list: Project[];
   };
@@ -275,6 +280,11 @@ const en: Content = {
     otherTitle: "Other work",
     otherIntro: "R&D at UFCG with VTEX, university projects and a startup. The code is private.",
     filters: { all: "All", research: "R&D", university: "University", personal: "Startup" },
+    typeLabel: "Type",
+    techLabel: "Technology",
+    anyTech: "Any",
+    empty: "No project matches these filters.",
+    clear: "Clear filters",
     shown: (n) => (n === 1 ? "1 project" : `${n} projects`),
     list: [
       {
@@ -323,7 +333,7 @@ const en: Content = {
         year: "2025",
         status: "Adopted by UFCG",
         text: "Dashboard for meals, payments and usage.",
-        stack: "React · Vite · Tailwind CSS · ECharts",
+        stack: "React · Vite · Tailwind CSS · Apache ECharts",
       },
       {
         name: "SACCEEI",
@@ -517,6 +527,11 @@ const pt: Content = {
     otherTitle: "Outros trabalhos",
     otherIntro: "P&D na UFCG com a VTEX, projetos da universidade e uma startup. O código é privado.",
     filters: { all: "Todos", research: "P&D", university: "Universidade", personal: "Startup" },
+    typeLabel: "Tipo",
+    techLabel: "Tecnologia",
+    anyTech: "Qualquer",
+    empty: "Nenhum projeto com esses filtros.",
+    clear: "Limpar filtros",
     shown: (n) => (n === 1 ? "1 projeto" : `${n} projetos`),
     list: [
       {
@@ -565,7 +580,7 @@ const pt: Content = {
         year: "2025",
         status: "Adotada pela UFCG",
         text: "Painel de refeições, pagamentos e uso.",
-        stack: "React · Vite · Tailwind CSS · ECharts",
+        stack: "React · Vite · Tailwind CSS · Apache ECharts",
       },
       {
         name: "SACCEEI",
