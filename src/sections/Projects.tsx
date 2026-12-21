@@ -1,160 +1,119 @@
-import { useState } from "react";
+/**
+ * The Projects tab.
+ *
+ * @packageDocumentation
+ */
+
 import goanimeTitle from "../assets/goanime-title.webp";
 import mimoEn from "../assets/mimo-en.webp";
 import mimoPt from "../assets/mimo-pt.webp";
-import { OutIcon } from "../components/Icons";
-import type { AreaId, Featured, Lang, ProjectGroup } from "../content";
-import { PageTitle, SectionTitle, sectionTitleClass, type PageProps } from "./shared";
+import { ExternalLink } from "../components/Buttons";
+import { PageTitle, SectionTitle } from "../components/Headings";
+import type { Featured, FeaturedId, Lang } from "../content";
+import { OtherWork } from "./OtherWork";
+import type { PageProps } from "./types";
 
-type Filter = "all" | ProjectGroup;
-const FILTERS: readonly Filter[] = ["all", "research", "university", "personal"];
-
-const chip =
-  "min-h-9 shrink-0 rounded-full border border-line px-3 text-sm whitespace-nowrap text-muted transition-colors hover:text-text aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink";
-
-// Each filter row stays on one line; if the panel is too narrow it scrolls sideways.
-const row = "-mx-5 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0";
-const rowLabel = "w-16 shrink-0 text-sm text-muted";
-
-function ProjectText({ id, project }: { id: string; project: Featured }) {
-  return (
-    <div>
-      <h2 id={id} className={sectionTitleClass}>
-        {project.name}
-      </h2>
-      <p className="mt-1.5 text-sm text-gold">{project.status}</p>
-      <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">{project.text}</p>
-      <p className="mt-2 text-muted">{project.stack}</p>
-      <div className="mt-5 flex flex-wrap gap-3">
-        {project.links.map((l) => (
-          <a
-            key={l.href}
-            href={l.href}
-            className="out-button text-[15px]"
-          >
-            {l.label}
-            <OutIcon />
-          </a>
-        ))}
-      </div>
-    </div>
-  );
+/** A screenshot file with its intrinsic size, which reserves its space before it loads. */
+interface Screenshot {
+  /** Image address from the build. */
+  src: string;
+  /** Width in pixels. */
+  width: number;
+  /** Height in pixels. */
+  height: number;
 }
 
-export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
+/** Mimo Secreto's home page in each language, since the product has both. */
+const MIMO_SHOTS: Readonly<Record<Lang, Screenshot>> = {
+  en: { src: mimoEn, width: 1280, height: 800 },
+  pt: { src: mimoPt, width: 1280, height: 800 },
+};
+
+/** GoAnime Web's title panel from its README, cropped so no download source is named. */
+const GOANIME_SHOT: Screenshot = { src: goanimeTitle, width: 717, height: 800 };
+
+/** Props of {@link Projects}. */
+export interface ProjectsProps extends PageProps {
+  /** The current language, which picks the Mimo Secreto screenshot. */
+  lang: Lang;
+}
+
+/** Three featured projects, then the rest of my work as a filterable list. */
+export function Projects({ t, lang, headingRef }: ProjectsProps) {
   const p = t.projects;
   const { mimo, goanime, rhs } = p.featured;
-  const [filter, setFilter] = useState<Filter>("all");
-  const [area, setArea] = useState<AreaId | null>(null);
-
-  // The same areas as the Technologies table in the Resume tab, keeping only those with a project here.
-  const areas = t.resume.stack.filter((row) => p.list.some((item) => item.areas.includes(row.id)));
-
-  const shown = p.list.filter(
-    (item) => (filter === "all" || item.group === filter) && (area === null || item.areas.includes(area)),
-  );
 
   return (
     <>
-      <PageTitle headingRef={headingRef}>
-        {p.title}
-      </PageTitle>
+      <PageTitle headingRef={headingRef}>{p.title}</PageTitle>
       <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-muted">{p.intro}</p>
 
-      {/* Mimo Secreto: the screenshot follows the site language, because the product has both. */}
-      <section aria-labelledby="mimo" className="mt-12 grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
-        <figure className="overflow-hidden rounded-2xl border border-line bg-ink">
-          <img
-            key={lang}
-            src={lang === "pt" ? mimoPt : mimoEn}
-            alt={mimo.alt}
-            width={1280}
-            height={800}
-            className="fade-in block h-auto w-full"
-            loading="eager"
-          />
-        </figure>
-        <ProjectText id="mimo" project={mimo} />
-      </section>
-
-      {/* GoAnime Web: the title panel from the project README, cropped so no source name shows. */}
-      <section aria-labelledby="goanime" className="mt-20 grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
-        <figure className="overflow-hidden rounded-2xl border border-line bg-ink">
-          <img src={goanimeTitle} alt={goanime.alt} width={717} height={800} loading="lazy" className="block h-auto w-full" />
-        </figure>
-        <ProjectText id="goanime" project={goanime} />
-      </section>
+      {/* The key swaps the image element with the language, so the new screenshot fades in. */}
+      <ProjectShowcase key={lang} id="mimo" project={mimo} shot={MIMO_SHOTS[lang]} eager className="mt-12" />
+      <ProjectShowcase id="goanime" project={goanime} shot={GOANIME_SHOT} className="mt-20" />
 
       {/* RHS has no public screenshot, so its own words carry it. */}
       <section aria-labelledby="rhs" className="mt-20 rounded-2xl border border-line bg-raised p-5 sm:p-6">
         <ProjectText id="rhs" project={rhs} />
       </section>
 
-      <section aria-labelledby="other" className="mt-20">
-        <SectionTitle id="other">{p.otherTitle}</SectionTitle>
-        <p className="mt-2 text-muted">{p.otherIntro}</p>
-        <div className="mt-6 grid gap-3">
-          <div className={row} role="group" aria-label={p.typeLabel}>
-            <span className={rowLabel}>{p.typeLabel}</span>
-            {FILTERS.map((f) => (
-              <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={chip}>
-                {p.filters[f]}
-              </button>
-            ))}
-          </div>
-          <div className={row} role="group" aria-label={p.techLabel}>
-            <span className={rowLabel}>{p.techLabel}</span>
-            <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip}>
-              {p.anyTech}
-            </button>
-            {areas.map((row) => (
-              <button
-                key={row.id}
-                type="button"
-                aria-pressed={area === row.id}
-                onClick={() => setArea(area === row.id ? null : row.id)}
-                className={chip}
-              >
-                {row.short ?? row.area}
-              </button>
-            ))}
-          </div>
-        </div>
-        <p className="mt-6 text-sm text-muted" aria-live="polite">
-          {p.shown(shown.length)}
-        </p>
-        {shown.length === 0 && (
-          <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-5 text-muted">
-            {p.empty}
-            <button
-              type="button"
-              onClick={() => {
-                setFilter("all");
-                setArea(null);
-              }}
-              className="out-button text-[15px]"
-            >
-              {p.clear}
-            </button>
-          </p>
-        )}
-        <ul className={`mt-3 divide-y divide-line border-line ${shown.length ? "border-y" : ""}`}>
-          {shown.map((item) => (
-            <li key={item.name} className="grid gap-2 py-5 md:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] md:gap-6">
-              <div>
-                <h3 className="text-lg leading-snug font-semibold">{item.name}</h3>
-                <p className="text-sm text-gold">
-                  {item.status} <span aria-hidden="true">·</span> {item.year}
-                </p>
-              </div>
-              <div>
-                <p className="leading-relaxed">{item.text}</p>
-                <p className="mt-1 text-sm text-muted">{item.stack}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <OtherWork t={t} />
     </>
+  );
+}
+
+/** Props of {@link ProjectShowcase}. */
+interface ProjectShowcaseProps {
+  /** Section id, also the heading's id. */
+  id: FeaturedId;
+  /** The project's copy. */
+  project: Featured;
+  /** The screenshot beside it. */
+  shot: Screenshot;
+  /** Load the image right away; for the first screenshot, which is near the top. */
+  eager?: boolean;
+  /** Spacing classes from the page. */
+  className: string;
+}
+
+/** A featured project with its screenshot: side by side on wide screens, image first on small ones. */
+function ProjectShowcase({ id, project, shot, eager = false, className }: ProjectShowcaseProps) {
+  return (
+    <section aria-labelledby={id} className={`grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10 ${className}`}>
+      <figure className="overflow-hidden rounded-2xl border border-line bg-ink">
+        <img
+          src={shot.src}
+          alt={project.alt}
+          width={shot.width}
+          height={shot.height}
+          loading={eager ? "eager" : "lazy"}
+          className="fade-in block h-auto w-full"
+        />
+      </figure>
+      <ProjectText id={id} project={project} />
+    </section>
+  );
+}
+
+/**
+ * A featured project's name, status, description, stack and links.
+ *
+ * @param props - The heading id and the project's copy.
+ */
+function ProjectText({ id, project }: { id: FeaturedId; project: Featured }) {
+  return (
+    <div>
+      <SectionTitle id={id}>{project.name}</SectionTitle>
+      <p className="mt-1.5 text-sm text-gold">{project.status}</p>
+      <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">{project.text}</p>
+      <p className="mt-2 text-muted">{project.stack}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        {project.links.map((link) => (
+          <ExternalLink key={link.href} href={link.href}>
+            {link.label}
+          </ExternalLink>
+        ))}
+      </div>
+    </div>
   );
 }
