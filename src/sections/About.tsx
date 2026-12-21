@@ -55,7 +55,7 @@ export function About({ t, lang, headingRef, go }: PageProps & { lang: Lang; go:
             <span className="font-semibold">Mimo Secreto</span>
             <span className="text-muted"> · {a.featured}</span>
           </span>
-          <span className="text-gold underline-offset-4 group-hover:underline">{a.featuredAction}</span>
+          <span className="text-gold">{a.featuredAction}</span>
         </span>
       </a>
 

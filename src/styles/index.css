@@ -70,15 +70,14 @@ body {
   }
 }
 
+/* Links stand on their own lines with an icon or a clear label, so color marks them instead of an underline. */
 .link {
   color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--color-gold) 60%, transparent);
-  text-underline-offset: 0.22em;
-  text-decoration-thickness: 1px;
-  transition: text-decoration-color 150ms;
+  text-decoration: none;
+  transition: color 150ms;
 }
 
-.link:hover {
-  text-decoration-color: var(--color-gold);
+.link:hover,
+.link:focus-visible {
+  color: var(--color-gold);
 }
