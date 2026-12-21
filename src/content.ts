@@ -265,7 +265,7 @@ const en: Content = {
         status: "Open source",
         text: "A web interface for the GoAnime tool that queues downloads.",
         stack: "Go · Hono · React · Docker · GitHub Actions",
-        alt: "GoAnime Web library tab listing two series with their episodes",
+        alt: "GoAnime Web title panel: destination type, Jellyfin name and season, audio, and an episode list with three episodes selected",
         links: [{ label: "View on GitHub", href: links.goanime }],
       },
       rhs: {
@@ -519,7 +519,7 @@ const pt: Content = {
         status: "Código aberto",
         text: "Uma interface web para a ferramenta GoAnime que coloca downloads na fila.",
         stack: "Go · Hono · React · Docker · GitHub Actions",
-        alt: "Aba Biblioteca do GoAnime Web listando duas séries com seus episódios",
+        alt: "Painel de título do GoAnime Web: tipo de destino, nome e temporada no Jellyfin, áudio e lista de episódios com três selecionados",
         links: [{ label: "Ver no GitHub", href: links.goanime }],
       },
       rhs: {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import goanimeLibrary from "../assets/goanime-library.webp";
+import goanimeTitle from "../assets/goanime-title.webp";
 import mimoEn from "../assets/mimo-en.webp";
 import mimoPt from "../assets/mimo-pt.webp";
 import { OutIcon } from "../components/Icons";
@@ -77,12 +77,12 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
         <ProjectText id="mimo" project={mimo} />
       </section>
 
-      {/* GoAnime Web: a closer, wider crop that runs to the panel edges. */}
-      <section aria-labelledby="goanime" className="mt-20">
-        <ProjectText id="goanime" project={goanime} />
-        <figure className="-mx-5 mt-8 border-y border-line bg-ink sm:-mx-8 lg:-mx-10 xl:-mx-12">
-          <img src={goanimeLibrary} alt={goanime.alt} width={1440} height={330} loading="lazy" className="block h-auto w-full" />
+      {/* GoAnime Web: the title panel from the project README, cropped so no source name shows. */}
+      <section aria-labelledby="goanime" className="mt-20 grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+        <figure className="overflow-hidden rounded-2xl border border-line bg-ink">
+          <img src={goanimeTitle} alt={goanime.alt} width={717} height={800} loading="lazy" className="block h-auto w-full" />
         </figure>
+        <ProjectText id="goanime" project={goanime} />
       </section>
 
       {/* RHS has no public screenshot, so its own words carry it. */}
