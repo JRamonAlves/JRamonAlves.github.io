@@ -88,7 +88,7 @@ export function Sidebar({ t, lang, onLang }: Props) {
         type="button"
         lang={lang === "en" ? "pt-BR" : "en"}
         onClick={() => onLang(lang === "en" ? "pt" : "en")}
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-line px-4 text-[15px] hover:border-gold hover:text-gold"
+        className="out-button w-full justify-center text-[15px]"
       >
         {t.switchTo}
       </button>

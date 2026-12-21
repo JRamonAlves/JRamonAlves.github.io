@@ -4,7 +4,7 @@ import mimoEn from "../assets/mimo-en.webp";
 import mimoPt from "../assets/mimo-pt.webp";
 import { OutIcon } from "../components/Icons";
 import type { AreaId, Featured, Lang, ProjectGroup } from "../content";
-import { PageTitle, SectionTitle, type PageProps } from "./shared";
+import { PageTitle, SectionTitle, sectionTitleClass, type PageProps } from "./shared";
 
 type Filter = "all" | ProjectGroup;
 const FILTERS: readonly Filter[] = ["all", "research", "university", "personal"];
@@ -16,23 +16,21 @@ const chip =
 const row = "-mx-5 flex items-center gap-1.5 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:px-0";
 const rowLabel = "w-16 shrink-0 text-sm text-muted";
 
-const titleSize = "text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] leading-tight font-semibold";
-
 function ProjectText({ id, project }: { id: string; project: Featured }) {
   return (
     <div>
-      <h2 id={id} className={titleSize}>
+      <h2 id={id} className={sectionTitleClass}>
         {project.name}
       </h2>
-      <p className="mt-1 text-gold">{project.status}</p>
-      <p className="mt-4 max-w-[36rem] text-xl leading-snug text-balance">{project.text}</p>
-      <p className="mt-3 text-muted">{project.stack}</p>
+      <p className="mt-1.5 text-sm text-gold">{project.status}</p>
+      <p className="mt-4 max-w-[36rem] text-lg leading-relaxed">{project.text}</p>
+      <p className="mt-2 text-muted">{project.stack}</p>
       <div className="mt-5 flex flex-wrap gap-3">
         {project.links.map((l) => (
           <a
             key={l.href}
             href={l.href}
-            className="out-button text-[17px]"
+            className="out-button text-[15px]"
           >
             {l.label}
             <OutIcon />
@@ -58,13 +56,13 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
 
   return (
     <>
-      <PageTitle headingRef={headingRef} className="text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight">
+      <PageTitle headingRef={headingRef}>
         {p.title}
       </PageTitle>
-      <p className="mt-3 max-w-[40rem] text-lg leading-relaxed text-muted">{p.intro}</p>
+      <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-muted">{p.intro}</p>
 
       {/* Mimo Secreto: the screenshot follows the site language, because the product has both. */}
-      <section aria-labelledby="mimo" className="mt-10 grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
+      <section aria-labelledby="mimo" className="mt-12 grid items-center gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-10">
         <figure className="overflow-hidden rounded-2xl border border-line bg-ink">
           <img
             key={lang}
@@ -80,7 +78,7 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
       </section>
 
       {/* GoAnime Web: a closer, wider crop that runs to the panel edges. */}
-      <section aria-labelledby="goanime" className="mt-24">
+      <section aria-labelledby="goanime" className="mt-20">
         <ProjectText id="goanime" project={goanime} />
         <figure className="-mx-5 mt-8 border-y border-line bg-ink sm:-mx-8 lg:-mx-10 xl:-mx-12">
           <img src={goanimeLibrary} alt={goanime.alt} width={1440} height={330} loading="lazy" className="block h-auto w-full" />
@@ -88,14 +86,14 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
       </section>
 
       {/* RHS has no public screenshot, so its own words carry it. */}
-      <section aria-labelledby="rhs" className="mt-24 rounded-2xl border border-line bg-raised p-6 sm:p-8">
+      <section aria-labelledby="rhs" className="mt-20 rounded-2xl border border-line bg-raised p-5 sm:p-6">
         <ProjectText id="rhs" project={rhs} />
       </section>
 
-      <section aria-labelledby="other" className="mt-24">
+      <section aria-labelledby="other" className="mt-20">
         <SectionTitle id="other">{p.otherTitle}</SectionTitle>
         <p className="mt-2 text-muted">{p.otherIntro}</p>
-        <div className="mt-5 grid gap-3">
+        <div className="mt-6 grid gap-3">
           <div className={row} role="group" aria-label={p.typeLabel}>
             <span className={rowLabel}>{p.typeLabel}</span>
             {FILTERS.map((f) => (

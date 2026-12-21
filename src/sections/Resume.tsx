@@ -6,28 +6,29 @@ export function Resume({ t, headingRef }: PageProps) {
 
   return (
     <>
-      <PageTitle headingRef={headingRef} className="text-[clamp(2rem,1.4rem+2vw,3rem)] leading-tight">
+      <PageTitle headingRef={headingRef}>
         {r.title}
       </PageTitle>
 
-      <section aria-labelledby="experience" className="mt-10">
+      <section aria-labelledby="experience" className="mt-12">
         <SectionTitle id="experience">{r.experienceTitle}</SectionTitle>
         <ol className="mt-6 border-l border-line pl-6 sm:ml-2 sm:pl-8">
           {r.jobs.map((job) => (
             <li key={job.role + job.org} className="relative pb-10 last:pb-0">
-              <span aria-hidden="true" className="absolute top-2 -left-[31px] size-3 rounded-full bg-gold ring-4 ring-panel sm:-left-[39px]" />
-              <h3 className="text-lg leading-snug font-semibold sm:text-xl">{job.role}</h3>
-              <p className="mt-1 text-muted">
-                {job.org} <span aria-hidden="true">·</span> <span className="text-gold">{job.dates}</span>
-              </p>
+              <span aria-hidden="true" className="absolute top-[9px] -left-[31px] size-3 rounded-full bg-gold ring-4 ring-panel sm:-left-[39px]" />
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-lg leading-snug font-semibold">{job.role}</h3>
+                <p className="text-sm text-gold">{job.dates}</p>
+              </div>
+              <p className="mt-1 text-sm text-muted">{job.org}</p>
               <p className="mt-3 max-w-[46rem] leading-relaxed">{job.summary}</p>
               {job.parts && (
                 <ul className="mt-6 grid gap-3">
                   {job.parts.map((part) => (
-                    <li key={part.name} className="rounded-2xl border border-line bg-raised p-5">
+                    <li key={part.name} className="rounded-2xl border border-line bg-raised p-5 sm:p-6">
                       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                         <h4 className="font-semibold">{part.name}</h4>
-                        <p className="text-sm text-muted">{part.dates}</p>
+                        <p className="text-sm text-gold">{part.dates}</p>
                       </div>
                       <p className="mt-2 max-w-[46rem] leading-relaxed text-muted">{part.text}</p>
                     </li>
@@ -49,7 +50,7 @@ export function Resume({ t, headingRef }: PageProps) {
                   <h3 className="text-lg font-semibold">{item.name}</h3>
                   <p className="text-sm text-gold">{item.dates}</p>
                 </div>
-                <p className="mt-1 text-muted">{item.where}</p>
+                <p className="mt-1 text-sm text-muted">{item.where}</p>
                 {(item.text || item.link) && (
                   <div className="mt-2 leading-relaxed text-muted">
                     {item.text && <p>{item.text}</p>}

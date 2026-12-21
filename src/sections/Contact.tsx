@@ -22,12 +22,12 @@ export function Contact({ t, headingRef }: PageProps) {
 
   return (
     <>
-      <PageTitle headingRef={headingRef} className="text-[clamp(2rem,1.4rem+2vw,2.75rem)] leading-tight">
+      <PageTitle headingRef={headingRef}>
         {c.title}
       </PageTitle>
-      <p className="mt-3 max-w-[38rem] leading-relaxed text-muted sm:text-lg">{c.lead}</p>
+      <p className="mt-5 max-w-[40rem] text-lg leading-relaxed text-muted">{c.lead}</p>
 
-      <div className="mt-6 grid gap-10 border-t border-line pt-6 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
+      <div className="mt-8 grid gap-10 border-t border-line pt-8 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-12">
         <section aria-label={c.emailLabel}>
           <p className="text-sm text-muted">{c.emailLabel}</p>
           <a href={`mailto:${links.email}`} className="link mt-1 block text-xl font-semibold break-all sm:text-2xl">
@@ -36,7 +36,7 @@ export function Contact({ t, headingRef }: PageProps) {
           <button
             type="button"
             onClick={() => copy(links.email)}
-            className="mt-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-line px-3.5 text-[15px] text-muted hover:border-gold hover:text-gold"
+            className="out-button mt-3 text-[15px]"
           >
             {copied ? <CheckIcon width={17} height={17} /> : <CopyIcon width={17} height={17} />}
             <span aria-live="polite">{copied ? t.sidebar.copied : t.sidebar.copy}</span>
@@ -54,7 +54,7 @@ export function Contact({ t, headingRef }: PageProps) {
 
         {/* On wide screens the message box grows so this panel ends level with the profile card. */}
         <section aria-labelledby="write" className="flex flex-col">
-          <h2 id="write" className="text-xl font-semibold">
+          <h2 id="write" className="text-lg font-semibold">
             {c.formTitle}
           </h2>
           <form onSubmit={openMail} className="mt-3 flex flex-1 flex-col gap-3.5">
@@ -67,7 +67,7 @@ export function Contact({ t, headingRef }: PageProps) {
               <textarea className={`${field} min-h-20 flex-1 resize-y`} name="message" required value={message} onChange={(e) => setMessage(e.target.value)} />
             </label>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <button type="submit" className="ts-button text-base">
+              <button type="submit" className="ts-button">
                 <span>{c.send}</span>
               </button>
               <p className="max-w-[16rem] text-sm leading-snug text-muted">{c.formNote}</p>

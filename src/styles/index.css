@@ -106,3 +106,10 @@ body {
     color: var(--color-gold);
   }
 }
+
+/* The main action keeps the 44px height and 16px text of every other button. */
+.ts-button {
+  font-size: 1rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.6em;
+}

@@ -10,11 +10,11 @@ export function About({ t, headingRef, go }: PageProps & { go: Go }) {
   return (
     <>
       <header className="max-w-[52rem]">
-        <PageTitle headingRef={headingRef} className="text-[clamp(1.9rem,1.2rem+2vw,2.75rem)] leading-[1.1] tracking-[-0.015em]">
+        <PageTitle headingRef={headingRef}>
           {a.title}
         </PageTitle>
-        <p className="mt-6 max-w-[40rem] text-lg leading-relaxed sm:text-xl">{a.lead}</p>
-        <p className="mt-3 max-w-[40rem] leading-relaxed text-muted sm:text-lg">{a.body}</p>
+        <p className="mt-5 max-w-[40rem] text-lg leading-relaxed">{a.lead}</p>
+        <p className="mt-3 max-w-[40rem] text-lg leading-relaxed text-muted">{a.body}</p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a className="ts-button" href={`mailto:${links.email}`}>
             <span>{a.primary}</span>
@@ -25,14 +25,14 @@ export function About({ t, headingRef, go }: PageProps & { go: Go }) {
               e.preventDefault();
               go("projects");
             }}
-            className="link inline-flex min-h-11 items-center text-lg"
+            className="link inline-flex min-h-11 items-center"
           >
             {a.secondary}
           </a>
         </div>
       </header>
 
-      <section aria-labelledby="now" className="mt-20 sm:mt-24">
+      <section aria-labelledby="now" className="mt-20">
         <SectionTitle id="now">{a.nowTitle}</SectionTitle>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {a.now.map((item, i) => {
