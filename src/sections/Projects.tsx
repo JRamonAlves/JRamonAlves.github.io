@@ -3,13 +3,11 @@ import goanimeLibrary from "../assets/goanime-library.webp";
 import mimoEn from "../assets/mimo-en.webp";
 import mimoPt from "../assets/mimo-pt.webp";
 import { OutIcon } from "../components/Icons";
-import type { Featured, Lang, ProjectGroup } from "../content";
+import type { AreaId, Featured, Lang, ProjectGroup } from "../content";
 import { PageTitle, SectionTitle, type PageProps } from "./shared";
 
 type Filter = "all" | ProjectGroup;
 const FILTERS: readonly Filter[] = ["all", "research", "university", "personal"];
-
-const splitStack = (stack: string) => stack.split(" · ");
 
 const chip =
   "min-h-10 rounded-full border border-line px-3.5 text-[15px] text-muted transition-colors hover:text-text aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ink";
@@ -45,15 +43,13 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
   const p = t.projects;
   const { mimo, goanime, rhs } = p.featured;
   const [filter, setFilter] = useState<Filter>("all");
-  const [tech, setTech] = useState<string | null>(null);
+  const [area, setArea] = useState<AreaId | null>(null);
 
-  // Technologies from every listed project, most used first.
-  const counts = new Map<string, number>();
-  for (const item of p.list) for (const name of splitStack(item.stack)) counts.set(name, (counts.get(name) ?? 0) + 1);
-  const techs = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+  // The same areas as the Technologies table in the Resume tab, keeping only those with a project here.
+  const areas = t.resume.stack.filter((row) => p.list.some((item) => item.areas.includes(row.id)));
 
   const shown = p.list.filter(
-    (item) => (filter === "all" || item.group === filter) && (tech === null || splitStack(item.stack).includes(tech)),
+    (item) => (filter === "all" || item.group === filter) && (area === null || item.areas.includes(area)),
   );
 
   return (
@@ -104,25 +100,20 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
               </button>
             ))}
           </div>
-          {/* On phones the many technologies scroll sideways instead of filling the screen. */}
-          <div
-            className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
-            role="group"
-            aria-label={p.techLabel}
-          >
-            <span className="w-24 shrink-0 text-sm text-muted">{p.techLabel}</span>
-            <button type="button" aria-pressed={tech === null} onClick={() => setTech(null)} className={`${chip} shrink-0`}>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={p.techLabel}>
+            <span className="w-24 text-sm text-muted">{p.techLabel}</span>
+            <button type="button" aria-pressed={area === null} onClick={() => setArea(null)} className={chip}>
               {p.anyTech}
             </button>
-            {techs.map((name) => (
+            {areas.map((row) => (
               <button
-                key={name}
+                key={row.id}
                 type="button"
-                aria-pressed={tech === name}
-                onClick={() => setTech(tech === name ? null : name)}
-                className={`${chip} shrink-0`}
+                aria-pressed={area === row.id}
+                onClick={() => setArea(area === row.id ? null : row.id)}
+                className={chip}
               >
-                {name}
+                {row.area}
               </button>
             ))}
           </div>
@@ -137,7 +128,7 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
               type="button"
               onClick={() => {
                 setFilter("all");
-                setTech(null);
+                setArea(null);
               }}
               className="out-button text-[15px]"
             >
@@ -156,14 +147,7 @@ export function Projects({ t, lang, headingRef }: PageProps & { lang: Lang }) {
               </div>
               <div>
                 <p className="leading-relaxed">{item.text}</p>
-                <p className="mt-1 text-sm text-muted">
-                  {splitStack(item.stack).map((name, k) => (
-                    <span key={name}>
-                      {k > 0 && " · "}
-                      <span className={name === tech ? "text-gold" : undefined}>{name}</span>
-                    </span>
-                  ))}
-                </p>
+                <p className="mt-1 text-sm text-muted">{item.stack}</p>
               </div>
             </li>
           ))}
