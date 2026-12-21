@@ -108,7 +108,7 @@ export function App() {
         </nav>
 
         <div key={tab} id={tab} className="page-enter px-5 pt-8 pb-10 sm:px-8 sm:pt-10 lg:px-10 lg:pt-24 xl:px-12">
-          {tab === "about" && <About t={t} lang={lang} headingRef={headingRef} go={go} />}
+          {tab === "about" && <About t={t} headingRef={headingRef} go={go} />}
           {tab === "resume" && <Resume t={t} headingRef={headingRef} />}
           {tab === "projects" && <Projects t={t} lang={lang} headingRef={headingRef} />}
           {tab === "contact" && <Contact t={t} headingRef={headingRef} />}

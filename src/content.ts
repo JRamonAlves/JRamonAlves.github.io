@@ -68,8 +68,6 @@ type Content = {
     body: string;
     primary: string;
     secondary: string;
-    featured: string;
-    featuredAction: string;
     nowTitle: string;
     now: { name: string; where: string; text: string }[];
   };
@@ -131,8 +129,6 @@ const en: Content = {
     body: "Outside of that, I try new tools and ideas in personal projects, mostly around full-stack development, backend services, and developer tools. At home I run a small server for the services I use every day, and I'm learning Rust by building the API that runs on it.",
     primary: "Say hello",
     secondary: "See my projects",
-    featured: "live, used by real users",
-    featuredAction: "See the project",
     nowTitle: "What I'm doing",
     now: [
       {
@@ -381,8 +377,6 @@ const pt: Content = {
     body: "Fora isso, testo ferramentas e ideias novas em projetos pessoais, principalmente de desenvolvimento full-stack, serviços de backend e ferramentas para desenvolvedores. Em casa mantenho um pequeno servidor com os serviços que uso todo dia, e estou aprendendo Rust construindo a API que roda nele.",
     primary: "Diga olá",
     secondary: "Ver meus projetos",
-    featured: "no ar, usado por usuários reais",
-    featuredAction: "Ver o projeto",
     nowTitle: "O que estou fazendo",
     now: [
       {
